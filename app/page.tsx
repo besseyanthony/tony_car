@@ -11,12 +11,16 @@ import {
   Search,
   Car,
   Key,
+  User,
+  Check,
 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { getFeaturedVehicles } from "@/lib/data/vehicles";
 import { getTopLocations } from "@/lib/data/locations";
 import { reviews, faqItems, promos } from "@/lib/data/content";
+import { driverBenefits, formatGhs } from "@/lib/data/drivers";
 import { BookingWidget } from "@/components/booking/booking-widget";
+import { DriverRequestForm } from "@/components/booking/driver-request-form";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { SocialProofBar, TrustBadgeBar } from "@/components/layout/trust-badges";
 import { TestimonialCarousel } from "@/components/layout/testimonial-carousel";
@@ -204,6 +208,50 @@ export default function HomePage() {
                 <p className="mt-2 text-sm text-slate-500">{item.description}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Hire a Driver */}
+      <section className="border-y border-slate-100 bg-navy py-16 lg:py-24">
+        <div className="mx-auto max-w-container px-4 lg:px-8">
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <motion.div {...fadeUp}>
+              <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-4 py-1.5 text-sm font-semibold text-accent">
+                <User className="h-4 w-4" aria-hidden />
+                Driver-Only Service
+              </div>
+              <h2 className="mt-4 text-3xl font-bold text-white lg:text-4xl">
+                Need a Driver? Skip the Rental.
+              </h2>
+              <p className="mt-4 text-slate-300">
+                Request a professional, vetted driver for your own vehicle — perfect for
+                corporate travel, airport runs, events, or daily errands across Accra.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {driverBenefits.slice(0, 4).map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2 text-sm text-slate-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-lg font-bold text-white">
+                From {formatGhs(45)}
+                <span className="text-base font-normal text-slate-400">/hour</span>
+              </p>
+              <Button variant="secondary" size="lg" className="mt-6" asChild>
+                <Link href="/hire-driver">View All Driver Services</Link>
+              </Button>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+            >
+              <DriverRequestForm compact />
+            </motion.div>
           </div>
         </div>
       </section>

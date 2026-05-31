@@ -49,8 +49,33 @@ export const newsletterSchema = z.object({
   email: z.string().email("Valid email is required"),
 });
 
+export const driverRequestSchema = z.object({
+  name: z.string().min(2, "Full name is required"),
+  email: z.string().email("Valid email is required"),
+  phone: z.string().min(10, "Valid phone number is required"),
+  serviceType: z.enum([
+    "personal-chauffeur",
+    "corporate",
+    "airport-transfer",
+    "event",
+    "hourly",
+    "daily",
+  ]),
+  durationType: z.enum(["hourly", "daily", "multi-day"]),
+  startDate: z.string().min(1, "Start date is required"),
+  startTime: z.string().min(1, "Start time is required"),
+  endDate: z.string().optional(),
+  pickupLocation: z.string().min(3, "Pick-up location is required"),
+  destination: z.string().optional(),
+  ownVehicle: z.enum(["yes", "no"]),
+  vehicleDetails: z.string().optional(),
+  driverPreference: z.enum(["standard", "executive", "any"]),
+  notes: z.string().optional(),
+});
+
 export type SearchFormData = z.infer<typeof searchSchema>;
 export type DriverFormData = z.infer<typeof driverSchema>;
 export type ExtrasFormData = z.infer<typeof extrasSchema>;
 export type PaymentFormData = z.infer<typeof paymentSchema>;
 export type ContactFormData = z.infer<typeof contactSchema>;
+export type DriverRequestFormData = z.infer<typeof driverRequestSchema>;

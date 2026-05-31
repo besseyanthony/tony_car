@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 
 const footerLinks = {
   company: [
+    { href: "/hire-driver", label: "Hire a Driver" },
     { href: "/locations", label: "Locations" },
     { href: "/deals", label: "Deals & Promotions" },
     { href: "/faq", label: "FAQ" },
